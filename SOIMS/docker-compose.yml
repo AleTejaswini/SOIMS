@@ -1,0 +1,20 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: soims-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: YOUR_PASSWORD
+      MYSQL_DATABASE: soims_db
+    volumes:
+      - soims_mysql_data:/var/lib/mysql
+
+  app:
+    build: .
+    container_name: soims-app
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql
+
+volumes:
+  soims_mysql_data:

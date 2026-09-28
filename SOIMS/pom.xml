@@ -108,6 +108,7 @@
 	</dependencies>
 
 	<build>
+	<finalName>SOIMS</finalName>
 		<plugins>
 
 			<!-- Spring Boot -->
